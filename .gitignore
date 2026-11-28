@@ -1,0 +1,13 @@
+# OS
+.DS_Store
+
+# Build output: ship it with the Chrome Web Store / GitHub Releases, not in git
+releases/
+*.zip
+
+# Internal working notes (build process and decisions), kept local
+docs/PROJECT_INSTRUCTIONS.md
+docs/STATUS.md
+docs/CHANGE_CHECKLIST.md
+docs/ROADMAP.md
+docs/RULES.md

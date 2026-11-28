@@ -1,0 +1,21 @@
+<!doctype html><html><head><meta charset="utf-8"><title>Review</title>
+<link rel="stylesheet" href="http://localhost:8002/cyc-a.css">
+<style>body{background:#fff;color:#222;font:15px system-ui;margin:20px}</style>
+<style>.b{color: var(--c</style>
+<style>.z{background:#ffffff;color:#000;padding:6px}
+:root{--bd:#cccccc;--h:210;--s:20%;--l:97%;--l2:92%}
+.card{border:3px solid var(--bd);padding:6px;margin:6px 0}.flat{border-width:0}
+.tab{background:hsl(var(--h),var(--s),var(--l));color:#333;padding:6px;display:inline-block}
+.tab.active{background:hsl(var(--h),70%,45%);color:#fff}
+</style></head><body>
+<div class="cyc-a" id="cyc">Import cycle sheet</div>
+<div class="z" id="z">After a malformed sheet</div>
+<div class="card flat" id="flat">Card with .flat (border-width:0)</div>
+<div class="tab" id="tab">Tab (composed HSL)</div>
+<div id="anim" style="background:#ffffff;color:#000;padding:6px">Animated inline colors</div>
+<script>
+setTimeout(()=>document.getElementById('tab').classList.add('active'), 2500);
+let i=0; const a=document.getElementById('anim');
+setTimeout(()=>{ const t=setInterval(()=>{ i++; a.style.backgroundColor=`rgb(255,${200+i%55},${200+i%55})`; if(i>60) clearInterval(t); }, 30); }, 1500);
+setTimeout(()=>document.dispatchEvent(new CustomEvent('adm:instance')), 2000);
+</script></body></html>

@@ -1,0 +1,9 @@
+<!doctype html><html><head><meta charset="utf-8"><title>Native</title>
+<style>
+:root{--bg:#ffffff;--fg:#111111;--card:#f6f8fa}
+@media (prefers-color-scheme: dark){:root{--bg:#0f1115;--fg:#e8e8ea;--card:#1a1d23}}
+body{background:var(--bg);color:var(--fg);font:16px system-ui;margin:20px}
+.c{background:var(--card);padding:12px}
+@media (prefers-color-scheme: dark){.c{border:1px solid #333}.brand{color:#9ecbff}}
+.brand{color:#0550ae}
+</style></head><body><div class="c" id="c">Site with its own dark theme via prefers-color-scheme</div><p class="brand" id="brand">Brand link color</p></body></html>

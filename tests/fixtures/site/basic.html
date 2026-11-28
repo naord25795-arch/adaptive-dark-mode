@@ -1,0 +1,43 @@
+<!doctype html><html><head><meta charset="utf-8"><title>Basic</title>
+<style>
+body{margin:0;font:16px/1.5 system-ui,sans-serif;color:#333;background:#f4f5f7}
+header{background:#fff;border-bottom:1px solid #ddd;padding:12px 24px;display:flex;gap:16px;align-items:center}
+nav a{color:#1a0dab;text-decoration:none;margin-right:12px}
+nav a:hover{color:#0b0870;background:#eef}
+.wrap{max-width:900px;margin:24px auto;padding:0 16px}
+.card{background:#fff;border-radius:10px;padding:16px 20px;margin:16px 0;box-shadow:0 2px 8px rgba(0,0,0,.12)}
+.muted{color:#999}
+.faint{color:#c8c8c8}
+.btn{display:inline-block;background:#1a73e8;color:#fff;padding:8px 14px;border-radius:6px;border:0}
+.btn-outline{background:transparent;color:#1a73e8;border:1px solid #1a73e8;padding:8px 14px;border-radius:6px}
+.alert{background:#fff3cd;color:#664d03;border:1px solid #ffecb5;padding:10px 14px;border-radius:6px}
+.danger{color:#dc3545}
+table{border-collapse:collapse;width:100%}
+td,th{border:1px solid #e3e3e3;padding:6px 10px;text-align:left}
+tr:nth-child(even){background:rgba(0,0,0,.04)}
+.hero{background:linear-gradient(180deg,#ffffff,#e8eefc);padding:24px;border-radius:10px}
+.photo-hero{background:url(hero-light.jpg) center/cover;padding:40px 24px;border-radius:10px;color:#222}
+input{border:1px solid #ccc;background:#fff;color:#111;padding:6px 8px;border-radius:4px}
+.badge{background:#e7f1ff;color:#0a58ca;padding:2px 8px;border-radius:999px;font-size:13px}
+.yellow-btn{background:#ffcc00;color:#000;padding:8px 14px;border-radius:6px;display:inline-block}
+@keyframes shimmer{0%{background-color:#eee}100%{background-color:#f8f8f8}}
+.skeleton{height:14px;border-radius:4px;animation:shimmer 1s infinite alternate;margin:6px 0}
+</style></head><body>
+<header><img src="logo-black.png" id="logo" width="160" height="40" alt="logo"><img src="http://localhost:8002/logo-black-cdn.png" id="logo-cdn" width="160" height="40"><img src="logo-color.png" id="logo-color" width="80" height="40">
+<nav><a href="#" id="link">Home</a><a href="#">Docs</a></nav>
+<svg id="icon-black" width="24" height="24" viewBox="0 0 24 24"><path fill="#000" d="M3 12h18M12 3v18" stroke="#000" stroke-width="2"/></svg>
+<svg id="icon-current" width="24" height="24" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9" fill="currentColor"/></svg>
+<svg id="icon-multi" width="24" height="24" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10" fill="#1877f2"/><path d="M8 12h8" stroke="#fff" stroke-width="2"/></svg>
+</header>
+<div class="wrap">
+<div class="hero"><h1 id="h1">Hello, light world</h1><p id="body-text">Body text in #333 on a white card. <span class="muted" id="muted">Muted #999 text.</span> <span class="faint" id="faint">Very faint #c8c8c8 text (low contrast even in light mode).</span></p></div>
+<div class="card" id="card"><h2>Card with shadow</h2><p>Inside a raised white card.</p><button class="btn" id="btn">Primary</button> <button class="btn-outline">Outline</button> <span class="badge">badge</span> <span class="yellow-btn" id="yellow">Yellow</span>
+<p class="danger" id="danger">Danger text</p><input id="input" value="input text"></div>
+<div class="alert" id="alert">Warning alert with brown text.</div>
+<div class="card"><table><tr><th>Name</th><th>Value</th></tr><tr><td>A</td><td>1</td></tr><tr><td id="zebra">B</td><td>2</td></tr></table></div>
+<div class="photo-hero" id="photo-hero"><h2 id="on-photo">Dark text on a light photo</h2></div>
+<div style="background:#ffffff;color:#000;padding:10px;border:1px solid #eee;margin:12px 0" id="inline">Inline-styled white box with black text</div>
+<table bgcolor="#f6f6ef" width="100%" id="legacy"><tr><td bgcolor="#ff6600"><font color="#000000" id="legacy-font">Legacy HN header</font></td></tr><tr><td><font color="#828282" id="legacy-gray">legacy gray text</font></td></tr></table>
+<div class="card"><div class="skeleton" id="skeleton"></div><img src="photo.jpg" width="200" height="100" id="photo"></div>
+</div>
+</body></html>

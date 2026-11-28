@@ -1,0 +1,13 @@
+# Changelog
+
+Newest first. Each release: version, date, what changed in plain words, what was tested, and what to check on real sites. Each build is in `releases/<version>/` (the zip plus that release's `NOTES.md`). Build a release with `bash tools/release.sh` after bumping `"version"` in `src/manifest.json`.
+
+## 1.0.1 (6 Nov 2026), light pages with a dark first screen are adapted
+
+Naor's report on apple.com: the page stayed light. Apple's white homepage opens with a black product tile that fills the first screen, and "already dark" only looked at the visible screen, so the extension left the site alone. Now a page counts as already dark only when its own surface (`<body>` or a full-page app shell) is dark too, or dark full-width blocks cover at least 70% of it. A dark hero on a light page no longer switches the extension off. The same check now confirms native mode. Tested: 95 checks, 0 failed, with three new pages (a dark hero on a white page is adapted; a dark app shell and a white body full of dark sections stay already dark). Fixtures only; apple.com was measured in the built-in browser, not run with the extension. Notes: `releases/1.0.1/NOTES.md`.
+
+## 1.0.0 (6 Nov 2026), first release
+
+Adaptive Dark Mode for Google Chrome, modeled on Safari 27.3's Adaptive Dark Mode. It darkens light websites while keeping their design: page styles are recolored in a perceptual color space (OKLab) rather than inverted, so hue stays, and brand colors, alerts and hover states still work. Every piece of text is checked against what's actually behind it and brought up to 4.5:1 contrast, or 7:1 with the High setting. Black logos and icons are inverted, raised cards get a faint lift, and shadows are deepened. Sites that are already dark are left alone, a site's own `prefers-color-scheme: dark` theme is used when it has one, and `color-scheme: only light` is honored. The popup has a main switch, a per-site switch (⌥⇧D), When (Always / With system), Background (Dark / Dim / Black), Text contrast (Standard / High) and three toggles.
+
+Tested in Chrome for Testing 153 with the extension loaded unpacked, on 17 fixture pages, including real Bootstrap 5.3.8 and Bulma 1.0.4 CSS and a heavy page with 16k elements: 0 contrast failures and 0 script errors. A separate code review found 9 issues, all fixed and re-tested. Not tested on live websites yet. Each release folder holds an unpacked copy to pick in Load unpacked, next to the zip. The extension ID is pinned by the manifest's `key`, so loading a newer release replaces the old one and keeps settings. Notes: `releases/1.0.0/NOTES.md`.

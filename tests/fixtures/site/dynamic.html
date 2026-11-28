@@ -1,0 +1,8 @@
+<!doctype html><html><head><meta charset="utf-8"><title>Dynamic</title>
+<style>body{background:#fff;color:#222;font:16px system-ui;margin:20px}.on{background:#e6f4ea;color:#137333}.off{background:#fce8e6;color:#a50e0e}.dim-text{color:#aaa}</style></head><body>
+<div id="toggle" class="off">Class toggles from off → on</div><div id="list"></div>
+<script>
+setTimeout(()=>{document.getElementById('toggle').className='on';},800);
+setTimeout(()=>{const d=document.createElement('div');d.id='late-inline';d.setAttribute('style','background:#ffffff;color:#555;padding:8px;border:1px solid #ddd');d.textContent='Late element with inline style';document.getElementById('list').appendChild(d);
+const e=document.createElement('p');e.id='late-dim';e.className='dim-text';e.style.background='#f9f9f9';e.textContent='Late low-contrast text';document.body.appendChild(e);},1200);
+</script></body></html>

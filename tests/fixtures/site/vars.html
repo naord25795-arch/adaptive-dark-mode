@@ -1,0 +1,20 @@
+<!doctype html><html><head><meta charset="utf-8"><title>Vars</title>
+<style>
+:root{--bg:#ffffff;--text:#111;--border:#e5e5e5;--surface:var(--bg);--accent:#7c3aed;
+ --background:0 0% 100%;--foreground:222.2 84% 4.9%;--muted-foreground:215.4 16.3% 46.9%;--card:0 0% 100%;
+ --bs-body-bg-rgb:255,255,255;--bs-emphasis-color-rgb:0,0,0;--shadow:0 1px 3px rgba(0,0,0,.2)}
+body{margin:0;padding:20px;background:var(--bg);color:var(--text);font:16px system-ui}
+.panel{background:var(--surface);border:1px solid var(--border);padding:12px;border-radius:8px;box-shadow:var(--shadow)}
+.shad{background-color:hsl(var(--card));color:hsl(var(--foreground));padding:12px;margin-top:12px}
+.shad small{color:hsl(var(--muted-foreground))}
+.bs{background-color:rgba(var(--bs-body-bg-rgb),1);color:rgba(var(--bs-emphasis-color-rgb),.85);padding:12px;margin-top:12px;border:1px solid var(--border)}
+.short{background:var(--bg);border:2px solid var(--accent);padding:8px;margin-top:12px}
+.fb{color:var(--undefined-var,#222);margin-top:12px}
+</style></head><body>
+<div class="panel" id="panel">Panel using var(--surface) → var(--bg)</div>
+<div class="shad" id="shad">shadcn HSL channels <small id="shad-muted">muted foreground</small></div>
+<div class="bs" id="bs">Bootstrap RGB channels</div>
+<div class="short" id="short">Shorthand background:var() + border var accent</div>
+<div class="fb" id="fb">Fallback var with #222</div>
+<div style="--bg:#fef3c7;background:var(--bg);padding:8px;margin-top:12px" id="inline-var">Inline var override (light yellow)</div>
+</body></html>

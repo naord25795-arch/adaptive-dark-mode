@@ -1,0 +1,43 @@
+{
+  "manifest_version": 3,
+  "name": "Adaptive Dark Mode for Google Chrome",
+  "short_name": "Adaptive Dark",
+  "version": "1.0.1",
+  "key": "MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEAqUGkd6m4OTAac+zvSrklpC1oFYU8tUlO3kZXH5gEm0/2CWggo82/fLIG6C7FgQG+DVWuPE0Sh1j8kMlqbTxly9tCydRcYhdhtGMHTySwICGDZe+USlVwin2kqSl4an28/gNoc5BmCpy8LufKvJXhznD4BOVcsut49wEO7JsgEOA2XEnO48hwwoAt7u2fu01Nlq0o2wVxscJULXgAu7jLEhN7tZ7Mwf1zd1TIwaa9bgfDDqwSdGxSk78bjyu8JzltzorYxctj72w3iecqSlqVh0T7yehniGA5bQSP+lAyy5YKRAaagNPpsJUY2YMSY5FAHWneoT/nPdrWGmRGbxTymQIDAQAB",
+  "description": "Dark Mode for every website. Keeps each site's design, guarantees readable text, and leaves sites with their own dark theme alone.",
+  "minimum_chrome_version": "111",
+  "permissions": ["storage", "scripting"],
+  "host_permissions": ["<all_urls>"],
+  "background": { "service_worker": "background.js" },
+  "action": {
+    "default_title": "Adaptive Dark Mode",
+    "default_popup": "popup/popup.html",
+    "default_icon": { "16": "icons/on-16.png", "32": "icons/on-32.png", "48": "icons/on-48.png", "128": "icons/on-128.png" }
+  },
+  "icons": { "16": "icons/on-16.png", "32": "icons/on-32.png", "48": "icons/on-48.png", "128": "icons/on-128.png" },
+  "commands": {
+    "toggle-site": {
+      "suggested_key": { "default": "Alt+Shift+D" },
+      "description": "Turn Adaptive Dark Mode on or off for the current site"
+    }
+  },
+  "content_scripts": [
+    {
+      "matches": ["<all_urls>"],
+      "js": ["content/page-hooks.js"],
+      "run_at": "document_start",
+      "all_frames": true,
+      "match_about_blank": true,
+      "match_origin_as_fallback": true,
+      "world": "MAIN"
+    },
+    {
+      "matches": ["<all_urls>"],
+      "js": ["shared/defaults.js", "content/color.js", "content/css-engine.js", "content/dom-engine.js", "content/main.js"],
+      "run_at": "document_start",
+      "all_frames": true,
+      "match_about_blank": true,
+      "match_origin_as_fallback": true
+    }
+  ]
+}

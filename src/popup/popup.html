@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="color-scheme" content="dark">
+  <title>Adaptive Dark Mode</title>
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <header class="head">
+    <img class="logo" src="../icons/on-48.png" alt="" width="28" height="28">
+    <div class="title">
+      <h1>Adaptive Dark Mode</h1>
+      <p id="global-sub">On for all websites</p>
+    </div>
+    <label class="switch" title="Turn Adaptive Dark Mode on or off everywhere">
+      <input type="checkbox" id="enabled">
+      <span></span>
+    </label>
+  </header>
+
+  <section class="card site" id="site-card">
+    <div class="row">
+      <div class="site-name">
+        <span class="label">This site</span>
+        <strong id="host">—</strong>
+      </div>
+      <label class="switch" title="Turn it on or off for this site">
+        <input type="checkbox" id="site-enabled">
+        <span></span>
+      </label>
+    </div>
+    <div class="status" id="status">
+      <i class="dot" id="dot"></i>
+      <div>
+        <div id="status-title">Checking…</div>
+        <div class="detail" id="status-detail"></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="card settings">
+    <div class="setting">
+      <span>When</span>
+      <div class="seg" data-key="schedule">
+        <button data-value="always">Always</button>
+        <button data-value="system">With system</button>
+      </div>
+    </div>
+    <div class="setting">
+      <span>Background</span>
+      <div class="seg" data-key="theme">
+        <button data-value="dark">Dark</button>
+        <button data-value="dim">Dim</button>
+        <button data-value="black">Black</button>
+      </div>
+    </div>
+    <div class="setting">
+      <span>Text contrast</span>
+      <div class="seg" data-key="contrast">
+        <button data-value="standard">Standard</button>
+        <button data-value="high">High</button>
+      </div>
+    </div>
+  </section>
+
+  <section class="card toggles">
+    <label class="toggle">
+      <span><b>Prefer the site's own dark theme</b><small>Skip sites that are already dark</small></span>
+      <span class="switch"><input type="checkbox" id="useSiteDark"><span></span></span>
+    </label>
+    <label class="toggle">
+      <span><b>Respect developer opt-out</b><small>Honor <code>color-scheme: only light</code></small></span>
+      <span class="switch"><input type="checkbox" id="respectOptOut"><span></span></span>
+    </label>
+    <label class="toggle">
+      <span><b>Dim bright images</b><small>Tone down photos at night</small></span>
+      <span class="switch"><input type="checkbox" id="dimImages"><span></span></span>
+    </label>
+  </section>
+
+  <footer class="foot">
+    <span id="shortcut"></span>
+    <button class="link" id="shortcuts">Change shortcut</button>
+  </footer>
+
+  <script src="../shared/defaults.js"></script>
+  <script src="popup.js"></script>
+</body>
+</html>

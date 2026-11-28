@@ -1,0 +1,10 @@
+<!doctype html><html><head><meta charset="utf-8"><title>Shadow</title>
+<style>body{background:#fff;color:#222;font:16px system-ui;margin:20px} :root{--card-bg:#ffffff;--card-fg:#1f2328}</style></head><body>
+<my-card id="c1"></my-card>
+<lit-card id="c2"></lit-card>
+<div id="dsd-host"><template shadowrootmode="open"><style>.d{background:#f0f0f0;color:#111;padding:10px;margin:8px 0}</style><div class="d" id="dsd">Declarative shadow DOM</div></template></div>
+<script>
+customElements.define('my-card', class extends HTMLElement{constructor(){super();const r=this.attachShadow({mode:'open'});r.innerHTML='<style>.box{background:var(--card-bg);color:var(--card-fg);border:1px solid #d0d7de;padding:10px;margin:8px 0}</style><div class="box" id="inner">Shadow DOM card (style element + vars from document)</div>';}});
+const sheet=new CSSStyleSheet();sheet.replaceSync('.lit{background:#fffbe6;color:#3d2c00;padding:10px;margin:8px 0;border:1px solid #ffe58f}');
+setTimeout(()=>customElements.define('lit-card', class extends HTMLElement{connectedCallback(){const r=this.attachShadow({mode:'open'});r.adoptedStyleSheets=[sheet];r.innerHTML='<div class="lit" id="lit">Lit-style adoptedStyleSheets (defined late)</div>';}}),300);
+</script></body></html>
